@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITE STATUS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Montserrat:wght@300&display=swap"
+        rel="stylesheet">
+    <style>
+        /* RESET & CORE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            height: 100vh;
+            /* Using dvh (dynamic viewport height) for mobile browser bars */
+            height: 100dvh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+            /* Safe zone for mobile edges */
+        }
+
+        #container {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        /* RESPONSIVE TYPOGRAPHY */
+        #quote {
+            /* Clamp logic: 
+               Min size: 2.5rem (Mobile)
+               Preferred: 7vw (Scale with screen)
+               Max size: 10rem (Ultra-wide)
+            */
+            font-size: clamp(2.5rem, 7vw, 10rem);
+            line-height: 0.9;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            margin-bottom: clamp(20px, 5vh, 60px);
+            word-wrap: break-word;
+            hyphens: auto;
+        }
+
+        #author {
+            /* Scaling author name based on screen width */
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.7rem, 1.2vw, 1.4rem);
+            letter-spacing: clamp(0.5em, 1.5vw, 2em);
+            color: #444;
+            text-transform: uppercase;
+            padding-left: 1.5em;
+            /* Compensate for letter spacing to keep center */
+        }
+
+        /* ANIMATION STATES */
+        .hidden {
+            opacity: 0;
+            filter: blur(40px);
+            transform: scale(1.15);
+        }
+
+        .visible {
+            opacity: 1;
+            filter: blur(0px);
+            transform: scale(1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="container" class="hidden">
+        <h1 id="quote"></h1>
+        <div id="author"></div>
+    </div>
+
+    <script>
+        const library = [
+            { q: "Obsession beats talent every time.", a: "Kobe Bryant" },
+            { q: "Move fast and break things.", a: "Mark Zuckerberg" },
+            { q: "Winning is not a sometime thing.", a: "Vince Lombardi" },
+            { q: "I stop when I'm done.", a: "David Goggins" },
+            { q: "Competition is for losers.", a: "Peter Thiel" },
+            { q: "Stay hungry. Stay foolish.", a: "Steve Jobs" },
+            { q: "Rest at the end, not in the middle.", a: "Kobe Bryant" },
+            { q: "Details create the big picture.", a: "Steve Jobs" },
+            { q: "Winning is the only thing.", a: "Michael Phelps" },
+            { q: "Work until you don't have to introduce yourself.", a: "Anonymous" },
+            { q: "I don't like to lose. At anything.", a: "Michael Phelps" },
+            { q: "If you're not failing, you're not innovating.", a: "Elon Musk" },
+            { q: "Self-belief and hard work earn success.", a: "Virat Kohli" },
+            { q: "Pressure is a privilege.", a: "Billie Jean King" },
+            { q: "Hustle until your haters ask if you're hiring.", a: "Anonymous" },
+            { q: "I don't create companies to create companies. I do it to get things done.", a: "Elon Musk" },
+            { q: "A lot of times, people don't know what they want until you show it to them.", a: "Steve Jobs" },
+            { q: "Every moment in business happens only once. The next Bill Gates will not build an operating system.", a: "Peter Thiel" },
+            { q: "If you're not failing, you're not innovating enough.", a: "Elon Musk" },
+            { q: "The best way to predict the future is to invent it.", a: "Alan Kay / Jobs" },
+            { q: "Move fast and break things. If you are not breaking things, you are not moving fast enough.", a: "Mark Zuckerberg" },
+            { q: "I'd rather be a pirate than join the navy.", a: "Steve Jobs" },
+
+            // THE ELITE ATHLETES
+            { q: "Everything negative—pressure, challenges—is all an opportunity for me to rise.", a: "Kobe Bryant" },
+            { q: "If you want to be the best, you have to do things that other people aren't willing to do.", a: "Michael Phelps" },
+            { q: "Self-belief and hard work will always earn you success.", a: "Virat Kohli" },
+            { q: "I don't stop when I'm tired. I stop when I'm done.", a: "David Goggins" },
+            { q: "You can't put a limit on anything. The more you dream, the farther you get.", a: "Michael Phelps" },
+            { q: "Rest at the end, not in the middle.", a: "Kobe Bryant" },
+            { q: "I've failed over and over and over again in my life. And that is why I succeed.", a: "Michael Jordan" },
+            { q: "Whatever you do, do it with passion or don't do it at all.", a: "Virat Kohli" },
+
+            // THE RUTHLESS MINDSET
+            { q: "Zero to One is the hardest move. Everything else is just copying.", a: "Peter Thiel" },
+            { q: "Obsession is a young man's game, and I'm still playing.", a: "Elon Musk" },
+            { q: "The people who are crazy enough to think they can change the world are the ones who do.", a: "Steve Jobs" },
+            { q: "Friends hang out. We work.", a: "Kobe Bryant" },
+            { q: "If you don't find a way to make money while you sleep, you will work until you die.", a: "Warren Buffett" },
+            { q: "Nice guys don't finish last. Bored guys do.", a: "Anonymous" },
+            { q: "Competition is for losers.", a: "Peter Thiel" },
+            { q: "I don't like to lose. At anything.", a: "Michael Phelps" },
+            { q: "The only time you truly fail, is when you decide to give up.", a: "Virat Kohli" }
+        ];
+
+
+
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        shuffle(library);
+
+        let index = 0;
+        const container = document.getElementById('container');
+        const quoteEl = document.getElementById('quote');
+        const authorEl = document.getElementById('author');
+
+        function updateQuote() {
+            container.classList.remove('visible');
+            container.classList.add('hidden');
+
+            setTimeout(() => {
+                const current = library[index];
+                quoteEl.innerText = current.q;
+                authorEl.innerText = current.a;
+
+                container.classList.remove('hidden');
+                container.classList.add('visible');
+
+                index = (index + 1) % library.length;
+            }, 1100);
+        }
+
+        updateQuote();
+        setInterval(updateQuote, 15000);
+
+        // Prevent mobile "tap to zoom" from breaking the layout
+        document.addEventListener('touchstart', function (e) {
+            if (e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+
+</html>
